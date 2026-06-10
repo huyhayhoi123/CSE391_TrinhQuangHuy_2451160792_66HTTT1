@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>HTTT</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">Hệ Thống Quản lý Hồ Sơ Chuyển Đổi Số</div>
+        <nav class="menu">
+            <a href="#">Sở Giáo dục và Đào tạo - Ứng dụng quản lý tiến trình chuyển đổi số các trường học</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="group-left">
+            <h2>Thêm Hồ Sơ Mới</h2>
+            <label>Tên trường</label>
+            <input type="text" class="form-input" placeholder="VD: Trường THPT Nguyễn Huệ" maxlength="100" />
+            <label>Đơn vị quản lý</label>
+            <select class="form-input">
+                <option value="">-- Chọn đơn vị --</option>
+                <option value="so-giao-duc-va-dao-tao">Sở Giáo dục và Đào tạo</option>
+                <option value="trung-tam-giao-duc">Trung tâm Giáo dục</option>
+            </select>
+            <label>Trạng thái chuyển đổi</label>
+            <select class="form-input">
+                <option value="">-- Chọn trạng thái --</option>
+                <option value="hoan-thanh">Hoàn Thành</option>
+                <option value="chua-hoan-thanh">Chưa Hoàn Thành</option>
+                <option value="dang-trien-khai">Đang triển khai</option>
+            </select>
+            <label>Mô tả tiến độ</label>
+            <textarea class="form-input" placeholder="Mô tả tình hình chuyển đổi số..."></textarea>
+            <button class="btn btn-primary">Thêm Hồ Sơ</button>
+        </section>
+        <section class="group-right">
+            <button class="btn btn-secondary">Tất cả</button>
+            <button class="btn btn-secondary">Chưa bắt đầu</button>
+            <button class="btn btn-secondary">Đang triển khai</button>
+            <button class="btn btn-secondary">Hoàn thành</button>
+        </section>
+        <section class="group-content">
+            <h2>Danh Sách Hồ Sơ Chuyển Đổi Số</h2>
+            <table class="records-table" id="recordsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên Trường</th>
+                        <th>Trạng Thái</th>
+                        <th>Chi Tiết</th>
+                    </tr>
+                </thead>
+                <tbody id="recordsBody">
+                </tbody>
+            </table>
+        </section>
+    </main>
+    
+    <script src="data.js"></script>
+    <script>
+        // Hiển thị dữ liệu từ data.js
+        function displayRecords() {
+            const tableBody = document.getElementById('recordsBody');
+            tableBody.innerHTML = '';
+            
+            // Lặp qua mảng dữ liệu
+            records.forEach(record => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${record.id}</td>
+                    <td>${record.task}</td>
+                    <td>${record.priority}</td>
+                    <td>${record.status}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // Gọi hàm khi trang load
+        document.addEventListener('DOMContentLoaded', displayRecords);
+    </script>
+</body>
